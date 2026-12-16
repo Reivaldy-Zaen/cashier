@@ -1,0 +1,33 @@
+:root {
+  /* Core Palette — Modern Green Retail */
+  --color-forest: #063f32;
+  --color-deep-green: #075b45;
+  --color-emerald: #079b68;
+  --color-soft-green: #e7f5ef;
+  --color-surface: #ffffff;
+  --color-canvas: #f6f8f7;
+  --color-ink: #172b25;
+  --color-muted: #77847e;
+
+  /* Derived Architectural Neutrals & Hairlines */
+  --color-border: #dce3df;
+  --color-border-strong: #c4cfca;
+  --color-border-subtle: #edf1ef;
+  --color-surface-subtle: #f0f4f2;
+
+  /* Restrained Functional Feedback */
+  --color-danger: #9e2a2b;
+  --color-danger-bg: #fdf3f2;
+  --color-danger-border: #f1cfcd;
+  --color-warning: #8a5a14;
+  --color-warning-bg: #fbf6ee;
+
+  /* Radii — Tailored & Architectural (no bubbly corners) */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+
+  /* Typography */
+  --font-sans: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}

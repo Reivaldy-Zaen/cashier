@@ -1,0 +1,202 @@
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes barRise {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes barGrowX {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes modalBackdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalPanelIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes dropdownIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes shimmerSlide {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes flashSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Silky Compositor-Only Staggered Materialization After Dust Disintegration */
+@keyframes authItemMaterialize {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0) scale(0.986);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.auth-stagger-enter .auth-stagger-item {
+  will-change: transform, opacity;
+  animation: authItemMaterialize 620ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.auth-stagger-enter .auth-stagger-1 {
+  animation-delay: 0ms;
+}
+.auth-stagger-enter .auth-stagger-2 {
+  animation-delay: 65ms;
+}
+.auth-stagger-enter .auth-stagger-3 {
+  animation-delay: 125ms;
+}
+.auth-stagger-enter .auth-stagger-4 {
+  animation-delay: 185ms;
+}
+.auth-stagger-enter .auth-stagger-5 {
+  animation-delay: 240ms;
+}
+.auth-stagger-enter .auth-stagger-6 {
+  animation-delay: 295ms;
+}
+
+.animate-page-enter {
+  animation: pageEnter 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-bar-rise {
+  transform-origin: bottom;
+  animation: barRise 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-bar-grow-x {
+  transform-origin: left;
+  animation: barGrowX 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-modal-backdrop {
+  animation: modalBackdropIn 180ms ease-out both;
+}
+
+.animate-modal-panel {
+  animation: modalPanelIn 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-dropdown {
+  transform-origin: top right;
+  animation: dropdownIn 160ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-flash {
+  animation: flashSlideIn 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Skeleton Shimmer — GPU transform only, no layout shift */
+.skeleton-shimmer {
+  position: relative;
+  overflow: hidden;
+  background-color: #e7ece9;
+}
+
+.skeleton-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.55) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  animation: shimmerSlide 1.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Tactile Press & Micro-Interactions */
+.press-feedback {
+  transition:
+    transform 120ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease,
+    opacity 160ms ease;
+}
+
+.press-feedback:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-page-enter,
+  .animate-bar-rise,
+  .animate-bar-grow-x,
+  .animate-modal-backdrop,
+  .animate-modal-panel,
+  .animate-dropdown,
+  .animate-flash {
+    animation: none !important;
+  }
+
+  .skeleton-shimmer::after {
+    animation: none !important;
+  }
+
+  .press-feedback,
+  .press-feedback:active:not(:disabled) {
+    transition: none !important;
+    transform: none !important;
+  }
+}
